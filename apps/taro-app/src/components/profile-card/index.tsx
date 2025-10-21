@@ -17,8 +17,17 @@ export default function ProfileCard({ user, style, onTap }: ProfileCardProps) {
 
   console.log("Rendering ProfileCard for:", user.name);
 
+  // Generate a color based on user ID for fallback
+  const colors = ["#7B4AA3", "#53237D", "#9B59B6", "#8E44AD", "#6C3483"];
+  const colorIndex = Number.parseInt(user.id, 10) % colors.length;
+  const bgColor = colors[colorIndex];
+
   return (
     <View className="profile-card" style={style} onClick={onTap}>
+      {/* Fallback colored background */}
+      <View className="card-image-placeholder" style={{ backgroundColor: bgColor }}>
+        <View className="placeholder-initial">{user.name.charAt(0)}</View>
+      </View>
       <Image
         src={primaryPhoto}
         className="card-image"

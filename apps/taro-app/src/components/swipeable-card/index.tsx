@@ -1,5 +1,6 @@
 import { View } from "@tarojs/components";
-import React, { useRef, useState } from "react";
+import Taro from "@tarojs/taro";
+import React, { useEffect, useRef, useState } from "react";
 
 import "./index.scss";
 
@@ -22,33 +23,44 @@ export default function SwipeableCard({
   const [startPos, setStartPos] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [screenWidth, setScreenWidth] = useState(375);
 
-  const cardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Get actual screen width
+    Taro.getSystemInfo({
+      success: (res) => {
+        setScreenWidth(res.windowWidth);
+      },
+    });
+  }, []);
 
   const handleTouchStart = (e: any) => {
     if (!isTop || isAnimating) return;
+    e.stopPropagation();
 
     const touch = e.touches[0];
-    setStartPos({ x: touch.clientX, y: touch.clientY });
+    setStartPos({ x: touch.pageX, y: touch.pageY });
     setIsDragging(true);
   };
 
   const handleTouchMove = (e: any) => {
-    if (!isDragging || !isTop) return;
+    if (!isDragging || !isTop || isAnimating) return;
+    e.stopPropagation();
 
     const touch = e.touches[0];
-    const deltaX = touch.clientX - startPos.x;
-    const deltaY = touch.clientY - startPos.y;
+    const deltaX = touch.pageX - startPos.x;
+    const deltaY = touch.pageY - startPos.y;
 
     setPosition({ x: deltaX, y: deltaY });
   };
 
-  const handleTouchEnd = () => {
+  const handleTouchEnd = (e: any) => {
     if (!isDragging || !isTop) return;
+    e.stopPropagation();
 
     setIsDragging(false);
 
-    const swipeThreshold = 100;
+    const swipeThreshold = 80;
     const absX = Math.abs(position.x);
     const absY = Math.abs(position.y);
 
@@ -64,7 +76,7 @@ export default function SwipeableCard({
           setTimeout(() => {
             onSwipeRight?.();
             resetCard();
-          }, 300);
+          }, 250);
         }
         else {
           // Swipe left (pass)
@@ -72,7 +84,7 @@ export default function SwipeableCard({
           setTimeout(() => {
             onSwipeLeft?.();
             resetCard();
-          }, 300);
+          }, 250);
         }
       }
       else {
@@ -82,7 +94,7 @@ export default function SwipeableCard({
           setTimeout(() => {
             onSwipeUp?.();
             resetCard();
-          }, 300);
+          }, 250);
         }
         else {
           // Swipe down - just reset
@@ -98,9 +110,6 @@ export default function SwipeableCard({
 
   const animateSwipe = (direction: "left" | "right" | "up") => {
     const multiplier = 1.5;
-    const screenWidth = 375; // Default screen width
-    const screenHeight = 667; // Default screen height
-
     switch (direction) {
       case "left":
         setPosition({ x: -screenWidth * multiplier, y: position.y });
@@ -109,34 +118,36 @@ export default function SwipeableCard({
         setPosition({ x: screenWidth * multiplier, y: position.y });
         break;
       case "up":
-        setPosition({ x: position.x, y: -screenHeight * multiplier });
+        setPosition({ x: position.x, y: -800 });
         break;
     }
   };
 
   const resetCard = () => {
     setPosition({ x: 0, y: 0 });
-    setIsAnimating(false);
+    setIsDragging(false);
+    setTimeout(() => {
+      setIsAnimating(false);
+    }, 100);
   };
 
   const rotation = position.x / 20;
-  const opacity = 1 - Math.abs(position.x) / 300;
+  const opacity = isDragging ? Math.max(1 - Math.abs(position.x) / 400, 0.6) : 1;
 
   const cardStyle: React.CSSProperties = {
     transform: `translate(${position.x}px, ${position.y}px) rotate(${rotation}deg)`,
-    opacity: Math.max(opacity, 0.5),
-    transition: isDragging ? "none" : "all 0.3s ease-out",
-    pointerEvents: isTop ? "auto" : "none",
+    opacity,
+    transition: isDragging ? "none" : "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
   };
 
   return (
     <View
-      ref={cardRef as any}
       className="swipeable-card"
       style={cardStyle}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
+      catchMove
     >
       {/* Like indicator */}
       {position.x > 50 && (

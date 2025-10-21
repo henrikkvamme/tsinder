@@ -11,22 +11,28 @@ export default {
     navigationBarTextStyle: "black",
   },
   tabBar: {
-    color: "#6B7280",
+    color: "#9CA3AF",
     selectedColor: "#53237D",
     backgroundColor: "#ffffff",
-    borderStyle: "black",
+    borderStyle: "white",
     list: [
       {
         pagePath: "pages/discover/index",
-        text: "🔥 发现",
+        text: "发现",
+        iconPath: "assets/discover.png",
+        selectedIconPath: "assets/discover-active.png",
       },
       {
         pagePath: "pages/messages/index",
-        text: "💬 消息",
+        text: "消息",
+        iconPath: "assets/messages.png",
+        selectedIconPath: "assets/messages-active.png",
       },
       {
         pagePath: "pages/profile/index",
-        text: "👤 我的",
+        text: "我的",
+        iconPath: "assets/profile.png",
+        selectedIconPath: "assets/profile-active.png",
       },
     ],
   },

@@ -1,20 +1,27 @@
 @import "@/styles/variables.scss";
 
 .discover-page {
+  position: relative;
   min-height: 100vh;
+  height: 100vh;
   background: $bg-secondary;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .discover-header {
-  padding: $spacing-md $spacing-lg;
-  padding-top: calc($spacing-md + env(safe-area-inset-top));
-  background: $white;
-  box-shadow: $shadow-sm;
+  padding: $spacing-xs $spacing-md;
+  padding-top: calc($spacing-xs + env(safe-area-inset-top));
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.5) 70%, transparent 100%);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
 
   .app-logo {
-    font-size: $font-size-2xl;
+    font-size: $font-size-xl;
     font-weight: $font-weight-bold;
     background: $primary-gradient;
     -webkit-background-clip: text;
@@ -25,36 +32,35 @@
 }
 
 .card-container {
-  flex: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: $spacing-lg;
-  position: relative;
-  overflow: hidden;
+  padding-top: 60px;
+  padding-bottom: 100px;
 }
 
 .card-stack {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 500px;
   display: flex;
   align-items: center;
   justify-content: center;
-  max-width: 400px;
-  margin: 0 auto;
 }
 
 .card-wrapper {
   position: absolute;
-  width: 90%;
-  height: 500px;
-  max-width: 400px;
+  width: 100%;
+  height: 100%;
 
   &.background-card {
-    transform: scale(0.95);
-    opacity: 0.8;
+    transform: scale(0.92);
+    opacity: 0.3;
     z-index: 5;
   }
 }

@@ -39,10 +39,12 @@ export default function Discover() {
 
   return (
     <View className="discover-page">
+      {/* Header overlay */}
       <View className="discover-header">
         <View className="app-logo">{t("common.appName")}</View>
       </View>
 
+      {/* Card area */}
       <View className="card-container">
         {!hasMore ? (
           <View className="empty-state">
@@ -56,7 +58,7 @@ export default function Discover() {
           <View className="card-stack">
             {/* Show next card in background */}
             {nextProfile && (
-              <View className="card-wrapper background-card">
+              <View className="card-wrapper background-card" key={`bg-${nextProfile.id}`}>
                 <ProfileCard user={nextProfile} />
               </View>
             )}
@@ -64,6 +66,7 @@ export default function Discover() {
             {/* Current card (top, swipeable) */}
             {currentProfile && (
               <SwipeableCard
+                key={currentProfile.id}
                 onSwipeLeft={handlePass}
                 onSwipeRight={handleLike}
                 onSwipeUp={handleSuperLike}
@@ -74,15 +77,16 @@ export default function Discover() {
             )}
           </View>
         )}
-      </View>
 
-      {hasMore && (
-        <ActionButtons
-          onPass={handlePass}
-          onSuperLike={handleSuperLike}
-          onLike={handleLike}
-        />
-      )}
+        {/* Action buttons overlay */}
+        {hasMore && (
+          <ActionButtons
+            onPass={handlePass}
+            onSuperLike={handleSuperLike}
+            onLike={handleLike}
+          />
+        )}
+      </View>
     </View>
   );
 }
