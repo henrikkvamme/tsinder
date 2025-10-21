@@ -1,0 +1,13 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "tsinder",
+  "description": "Tsinder is a Tinder-style dating app designed for Tsinghua University students, offering a fun and secure way to connect, match, and chat with others within the campus community.",
+  "appid": "touristappid",
+  "setting": {
+    "urlCheck": true,
+    "es6": false,
+    "postcss": false,
+    "minified": false
+  },
+  "compileType": "miniprogram"
+}
