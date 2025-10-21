@@ -32,7 +32,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `@tsinder/typescript-config`: Base, app, and package TypeScript configs
 - `@tsinder/vitest-config`: Shared test configuration
 - `@tsinder/shared-types`: Common Zod schemas and types
-- `@tsinder/api-client`: Orval-based React Query hooks generator
+- `@tsinder/api-client`: TypeScript client generator using @hey-api/openapi-ts
 
 ## Commands
 
@@ -102,7 +102,7 @@ tsinder/
 │       └── .env                    # Environment variables
 │
 ├── packages/
-│   ├── api-client/          # React Query client generation (Orval)
+│   ├── api-client/          # TypeScript client generation (@hey-api/openapi-ts)
 │   ├── eslint-config/       # Shared @tsinder/eslint-config
 │   ├── typescript-config/   # Shared TypeScript configs
 │   ├── shared-types/        # Common Zod schemas
@@ -217,12 +217,20 @@ dev/test/lint (depends: db:generate)
 
 ## API Client Generation
 
-**Purpose**: Generate type-safe React Query hooks from OpenAPI spec for WeChat mini program.
+**Purpose**: Generate type-safe TypeScript client from OpenAPI spec for WeChat mini program.
+
+### Technology
+
+We use **@hey-api/openapi-ts** to generate a TypeScript client SDK from the OpenAPI specification. This tool:
+- Generates TypeScript types and interfaces from OpenAPI schemas
+- Creates SDK functions for API endpoints with full type safety
+- Supports multiple HTTP clients (Fetch API, Axios, etc.)
+- Compatible with Taro.js and WeChat mini program environments
 
 ### Setup Process
 
 1. **Export OpenAPI spec from API**:
-   The API already exposes OpenAPI spec at `/doc` endpoint. To export:
+   The API exposes OpenAPI spec at `/doc` endpoint. To export:
    ```bash
    cd apps/api
    pnpm dev
@@ -230,32 +238,48 @@ dev/test/lint (depends: db:generate)
    curl http://localhost:9999/doc > openapi.json
    ```
 
-2. **Generate React Query client**:
+2. **Generate TypeScript client**:
    ```bash
    cd packages/api-client
    pnpm codegen
    ```
-   This runs Orval to generate hooks in `src/generated/`
+   This runs @hey-api/openapi-ts to generate the client in `src/generated/`
 
-3. **Use in Taro.js app** (when created):
+3. **Use in Taro.js WeChat mini program** (when created):
    ```typescript
-   import { useGetTasks, useCreateTask } from "@tsinder/api-client";
+   import { client } from "@tsinder/api-client";
 
-   function TaskList() {
-     const { data, isLoading } = useGetTasks();
-     const createTask = useCreateTask();
-     // ...
-   }
+   // Example: Fetch tasks
+   const tasks = await client.getTasks();
+
+   // Example: Create a task
+   const newTask = await client.createTask({
+     body: { name: "My Task", done: false }
+   });
    ```
 
-### Orval Configuration
+### Configuration
 
-**Location**: `packages/api-client/orval.config.ts`
+**Location**: `packages/api-client/openapi-ts.config.ts`
 
-- **Input**: `apps/api/openapi.json` (OpenAPI spec)
-- **Output**: `packages/api-client/src/generated/`
-- **Mode**: `tags-split` (organizes by OpenAPI tags)
-- **Client**: `react-query` with suspense support
+```typescript
+import { defineConfig } from "@hey-api/openapi-ts";
+
+export default defineConfig({
+  input: "../api/openapi.json",    // OpenAPI spec location
+  output: "src/generated",          // Generated code output
+  client: "@hey-api/client-fetch",  // Use Fetch API (Taro.js compatible)
+});
+```
+
+**Key settings**:
+- **Input**: Points to the exported OpenAPI spec from the API
+- **Output**: Generated TypeScript code location
+- **Client**: Uses Fetch API client (compatible with Taro.js and WeChat mini programs)
+
+### Integration with Taro.js
+
+The generated client uses the Fetch API, which is supported by Taro.js out of the box. For WeChat mini program optimizations, you can configure the client to use Taro's request adapter if needed.
 
 ## Development Standards
 
@@ -509,7 +533,7 @@ VS Code settings (`.vscode/settings.json`):
 4. Run `pnpm db:generate` to create migration
 5. Import router in `apps/api/src/app.ts` and add to routes array
 6. Write tests in `{domain}.test.ts`
-7. Re-generate API client: `curl http://localhost:9999/doc > apps/api/openapi.json && pnpm --filter @tsinder/api-client codegen`
+7. Re-generate API client: `pnpm --filter @tsinder/api-client codegen` (automatically fetches latest OpenAPI spec)
 
 ## WeChat Mini Program (Future)
 

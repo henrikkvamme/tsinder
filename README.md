@@ -10,7 +10,7 @@ Tsinder is a dating platform designed specifically for Tsinghua University stude
 
 - **Backend API** (`apps/api`) - Fully type-safe REST API with OpenAPI documentation
 - **Shared packages** (`packages/*`) - Reusable configuration and utilities
-- **API Client** (planned) - Auto-generated React Query hooks for the mini program
+- **API Client** - Auto-generated TypeScript client using @hey-api/openapi-ts
 - **WeChat Mini Program** (planned) - Taro.js-based frontend
 
 ## Tech Stack
@@ -26,8 +26,8 @@ Tsinder is a dating platform designed specifically for Tsinghua University stude
 ### Frontend (Planned)
 - **Framework**: Taro.js (multi-platform support)
 - **Platform**: WeChat Mini Program
-- **Data Fetching**: TanStack Query (React Query)
-- **Type Safety**: Auto-generated types from OpenAPI spec
+- **API Client**: @hey-api/openapi-ts generated TypeScript SDK
+- **Type Safety**: Auto-generated types and client from OpenAPI spec
 
 ### Monorepo
 - **Build System**: Turborepo with pnpm workspaces
@@ -139,7 +139,7 @@ tsinder/
 │       └── .env             # Environment variables
 │
 ├── packages/
-│   ├── api-client/          # React Query client generator (Orval)
+│   ├── api-client/          # TypeScript client generator (@hey-api/openapi-ts)
 │   ├── eslint-config/       # Shared @tsinder/eslint-config
 │   ├── typescript-config/   # Shared TypeScript configs
 │   ├── shared-types/        # Common Zod schemas
@@ -228,17 +228,16 @@ pnpm --filter @tsinder/api test
 
 ## Generating API Client
 
-Once you've built your API routes, generate type-safe React Query hooks for the frontend:
+Once you've built your API routes, generate a type-safe TypeScript client for the WeChat mini program:
 
-### 1. Export OpenAPI Spec
+### 1. Start the API Server
 
 ```bash
 cd apps/api
 pnpm dev
-
-# In another terminal
-curl http://localhost:9999/doc > openapi.json
 ```
+
+The API must be running to fetch the OpenAPI specification.
 
 ### 2. Generate Client
 
@@ -246,19 +245,26 @@ curl http://localhost:9999/doc > openapi.json
 pnpm --filter @tsinder/api-client codegen
 ```
 
-This generates React Query hooks in `packages/api-client/src/generated/`
+This automatically fetches the latest OpenAPI spec from the running API and generates the TypeScript client in `packages/api-client/src/generated/`
 
-### 3. Use in Frontend
+### 3. Use in Taro.js WeChat Mini Program
 
 ```typescript
-import { useGetUsers, useCreateUser } from "@tsinder/api-client";
+import { client } from "@tsinder/api-client";
 
-function UserList() {
-  const { data, isLoading } = useGetUsers();
-  const createUser = useCreateUser();
-  // ...
-}
+// Example: Fetch users
+const users = await client.getUsers();
+
+// Example: Create a user
+const newUser = await client.createUser({
+  body: {
+    name: "John Doe",
+    email: "john@example.com"
+  }
+});
 ```
+
+**Note**: The generated client uses the Fetch API, which is fully supported by Taro.js and WeChat mini programs.
 
 ## Roadmap
 
