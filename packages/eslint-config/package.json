@@ -1,0 +1,19 @@
+{
+  "name": "@tsinder/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "files": [
+    "index.mjs"
+  ],
+  "dependencies": {
+    "@antfu/eslint-config": "^5.1.0",
+    "eslint-plugin-format": "^1.0.1"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0"
+  }
+}

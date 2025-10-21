@@ -1,0 +1,16 @@
+{
+  "name": "@tsinder/typescript-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./base.json": "./base.json",
+    "./app.json": "./app.json",
+    "./package.tsconfig.json": "./package.tsconfig.json"
+  },
+  "files": [
+    "base.json",
+    "app.json",
+    "package.tsconfig.json"
+  ]
+}

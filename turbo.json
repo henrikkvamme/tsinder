@@ -1,0 +1,65 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [
+    "**/.env",
+    "**/.env.*",
+    "tsconfig.json",
+    "turbo.json"
+  ],
+  "globalEnv": [
+    "NODE_ENV",
+    "DATABASE_URL",
+    "DATABASE_AUTH_TOKEN",
+    "PORT",
+    "LOG_LEVEL"
+  ],
+  "tasks": {
+    "db:generate": {
+      "cache": false,
+      "inputs": ["src/db/schema.ts", "drizzle.config.ts"]
+    },
+    "db:migrate": {
+      "cache": false,
+      "dependsOn": ["db:generate"]
+    },
+    "db:push": {
+      "cache": false,
+      "dependsOn": ["db:generate"]
+    },
+    "codegen": {
+      "cache": false,
+      "outputs": ["src/generated/**"]
+    },
+    "@tsinder/api-client#codegen": {
+      "dependsOn": ["@tsinder/api#build"],
+      "cache": false,
+      "outputs": ["src/generated/**"],
+      "passThroughEnv": ["SKIP_CODEGEN"]
+    },
+    "build": {
+      "dependsOn": ["^build", "db:generate"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+    },
+    "dev": {
+      "dependsOn": ["db:generate"],
+      "cache": false,
+      "persistent": true
+    },
+    "typecheck": {
+      "dependsOn": ["db:generate"],
+      "outputs": []
+    },
+    "lint": {
+      "dependsOn": ["db:generate"],
+      "outputs": []
+    },
+    "lint:fix": {
+      "dependsOn": ["db:generate"],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["db:generate"],
+      "outputs": ["coverage/**"]
+    }
+  }
+}
