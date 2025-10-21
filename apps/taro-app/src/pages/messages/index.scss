@@ -1,0 +1,31 @@
+@import "@/styles/variables.scss";
+
+.messages-page {
+  min-height: 100vh;
+  background: $bg-secondary;
+}
+
+.messages-header {
+  padding: $spacing-md $spacing-lg;
+  background: $white;
+  box-shadow: $shadow-sm;
+
+  .title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+  }
+}
+
+.messages-content {
+  padding: $spacing-xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+
+  .placeholder {
+    color: $text-secondary;
+    text-align: center;
+  }
+}

@@ -1,27 +1,35 @@
 {
   "compilerOptions": {
-    "target": "es2017",
-    "module": "commonjs",
-    "removeComments": false,
-    "preserveConstEnums": true,
-    "moduleResolution": "node",
+    "target": "ES2017",
+    "lib": ["ES2017"],
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "jsx": "react-jsx",
+    "strict": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": false,
+    "allowJs": true,
+    "noEmit": true,
     "experimentalDecorators": true,
     "noImplicitAny": false,
-    "allowSyntheticDefaultImports": true,
-    "outDir": "lib",
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "strictNullChecks": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "strictNullChecks": false,
     "sourceMap": true,
+    "removeComments": false,
+    "preserveConstEnums": true,
+    "typeRoots": ["node_modules/@types"],
     "baseUrl": ".",
     "rootDir": ".",
-    "jsx": "react-jsx",
-    "allowJs": true,
-    "resolveJsonModule": true,
-    "typeRoots": [
-      "node_modules/@types"
-    ]
+    "outDir": "lib",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
-  "include": ["./src", "./types"],
-  "compileOnSave": false
+  "include": ["./src", "./types", "./config"],
+  "exclude": ["node_modules", "dist", ".temp"]
 }

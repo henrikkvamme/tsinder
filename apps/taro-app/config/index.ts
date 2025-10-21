@@ -1,8 +1,8 @@
-import { defineConfig, type UserConfigExport } from '@tarojs/cli'
-import TsconfigPathsPlugin from 'tsconfig-paths-webpack-plugin'
-import devConfig from './dev'
-import prodConfig from './prod'
-import vitePluginImp from 'vite-plugin-imp'
+import * as path from "path";
+import { defineConfig, type UserConfigExport } from "@tarojs/cli";
+import vitePluginImp from "vite-plugin-imp";
+import devConfig from "./dev";
+import prodConfig from "./prod";
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
 export default defineConfig<'vite'>(async (merge, { command, mode }) => {
   const baseConfig: UserConfigExport<'vite'> = {
@@ -31,16 +31,19 @@ export default defineConfig<'vite'>(async (merge, { command, mode }) => {
       vitePlugins: [vitePluginImp({
         libList: [
           {
-            libName: '@nutui/nutui-react-taro',
+            libName: "@nutui/nutui-react-taro",
             style: (name) => {
-              return `@nutui/nutui-react-taro/dist/esm/${name}/style/css`
+              return `@nutui/nutui-react-taro/dist/esm/${name}/style/css`;
             },
             replaceOldImport: false,
             camel2DashComponentName: false,
-          }
-        ]
+          },
+        ],
       })],
-      type: 'vite'
+      type: "vite",
+    },
+    alias: {
+      "@": path.resolve(__dirname, "..", "src"),
     },
     mini: {
       postcss: {

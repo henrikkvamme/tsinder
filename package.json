@@ -6,7 +6,9 @@
   "license": "MIT",
   "scripts": {
     "dev": "turbo dev",
+    "dev:weapp": "turbo dev:weapp",
     "build": "turbo build",
+    "build:weapp": "turbo build:weapp",
     "typecheck": "turbo typecheck",
     "lint": "turbo lint",
     "lint:fix": "turbo lint:fix",

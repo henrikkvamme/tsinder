@@ -1,0 +1,104 @@
+@import "@/styles/variables.scss";
+
+.profile-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  background: $white;
+  box-shadow: $shadow-xl;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 40%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+  pointer-events: none;
+}
+
+.card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-lg;
+  color: $white;
+  z-index: 2;
+}
+
+.card-name-age {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xs;
+
+  .name {
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+  }
+
+  .age {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.card-details {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-sm;
+
+  .major {
+    font-size: $font-size-base;
+    opacity: 0.95;
+  }
+
+  .distance {
+    font-size: $font-size-sm;
+    opacity: 0.85;
+  }
+}
+
+.bio {
+  font-size: $font-size-sm;
+  line-height: $line-height-relaxed;
+  opacity: 0.9;
+  margin-bottom: $spacing-sm;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+
+  .interest-tag {
+    padding: $spacing-xs $spacing-sm;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: $radius-full;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+  }
+}

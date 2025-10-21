@@ -1,0 +1,55 @@
+@import "@/styles/variables.scss";
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $spacing-lg;
+  padding: $spacing-lg;
+}
+
+.action-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: $radius-full;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $white;
+  box-shadow: $shadow-lg;
+  cursor: pointer;
+  transition: transform $transition-fast, box-shadow $transition-fast;
+  user-select: none;
+
+  &:active {
+    transform: scale(0.95);
+    box-shadow: $shadow-md;
+  }
+
+  .icon {
+    font-size: 28px;
+    font-weight: bold;
+  }
+
+  &.pass-btn {
+    .icon {
+      color: $pass;
+    }
+  }
+
+  &.super-like-btn {
+    width: 54px;
+    height: 54px;
+
+    .icon {
+      color: $super-like;
+      font-size: 24px;
+    }
+  }
+
+  &.like-btn {
+    .icon {
+      color: $like;
+    }
+  }
+}

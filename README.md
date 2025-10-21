@@ -2,16 +2,16 @@
 
 A Tinder-style dating WeChat mini program for Tsinghua University students.
 
-> **Status**: Backend API complete, WeChat mini program coming soon
+> **Status**: Backend API ✅ | WeChat Mini Program ✅ | Ready for development
 
 ## Project Overview
 
 Tsinder is a dating platform designed specifically for Tsinghua University students, delivered as a WeChat mini program. The project is built as a **Turborepo monorepo** containing:
 
 - **Backend API** (`apps/api`) - Fully type-safe REST API with OpenAPI documentation
+- **WeChat Mini Program** (`apps/taro-app`) - Taro.js + React + NutUI cross-platform app
 - **Shared packages** (`packages/*`) - Reusable configuration and utilities
-- **API Client** - Auto-generated TypeScript client using @hey-api/openapi-ts
-- **WeChat Mini Program** (planned) - Taro.js-based frontend
+- **API Client** (`packages/api-client`) - Auto-generated TypeScript client using @hey-api/openapi-ts
 
 ## Tech Stack
 
@@ -23,11 +23,13 @@ Tsinder is a dating platform designed specifically for Tsinghua University stude
 - **Testing**: Vitest
 - **Logging**: Pino
 
-### Frontend (Planned)
-- **Framework**: Taro.js (multi-platform support)
-- **Platform**: WeChat Mini Program
-- **API Client**: @hey-api/openapi-ts generated TypeScript SDK
-- **Type Safety**: Auto-generated types and client from OpenAPI spec
+### Frontend
+- **Framework**: Taro.js v4.1.7 (cross-platform: WeChat, H5, Alipay, etc.)
+- **UI Library**: React 18 + @nutui/nutui-react-taro
+- **Styling**: Sass/SCSS
+- **Build Tool**: Vite
+- **API Client**: @hey-api/openapi-ts generated TypeScript SDK (planned)
+- **Type Safety**: Full TypeScript support with auto-generated API types
 
 ### Monorepo
 - **Build System**: Turborepo with pnpm workspaces
@@ -73,16 +75,17 @@ Tsinder is a dating platform designed specifically for Tsinghua University stude
    pnpm db:push
    ```
 
-5. **Start development server**
+5. **Start development servers**
    ```bash
-   # From root directory
+   # From root directory - starts both API and mini-program
    pnpm dev
    ```
 
-   The API will be available at:
+   **Services:**
    - **API**: http://localhost:9999
    - **API Docs**: http://localhost:9999/reference
    - **OpenAPI Spec**: http://localhost:9999/doc
+   - **Mini Program**: Built to `apps/taro-app/dist/` (import to WeChat DevTools)
 
 ## Development
 
@@ -90,8 +93,10 @@ Tsinder is a dating platform designed specifically for Tsinghua University stude
 
 ```bash
 # Development
-pnpm dev              # Start all apps in watch mode
+pnpm dev              # Start all apps (API + mini-program)
+pnpm dev:weapp        # Start only WeChat mini program
 pnpm build            # Build all packages
+pnpm build:weapp      # Build only WeChat mini program
 pnpm typecheck        # Type check all packages
 pnpm lint             # Lint all packages
 pnpm lint:fix         # Auto-fix linting issues
@@ -103,9 +108,11 @@ pnpm db:push          # Push schema to database (dev)
 pnpm db:migrate       # Run migrations (production)
 
 # Per-package commands
-pnpm --filter @tsinder/api dev          # Run only API
-pnpm --filter @tsinder/api test         # Test only API
-pnpm --filter @tsinder/api-client codegen  # Generate API client
+pnpm --filter @tsinder/api dev              # Run only API
+pnpm --filter @tsinder/api test             # Test only API
+pnpm --filter @tsinder/mini-program dev     # Run mini-program (WeChat)
+pnpm --filter @tsinder/mini-program dev:h5  # Run mini-program as H5
+pnpm --filter @tsinder/api-client codegen   # Generate API client
 ```
 
 ### API Development
@@ -125,23 +132,62 @@ pnpm test run         # Run tests once
 pnpm db:studio        # Open Drizzle Studio (database GUI)
 ```
 
+### Mini Program Development
+
+Navigate to the mini program directory:
+```bash
+cd apps/taro-app
+```
+
+**Available scripts:**
+```bash
+pnpm dev              # Build for WeChat in watch mode
+pnpm dev:h5           # Build for H5 browser in watch mode
+pnpm build            # Build for WeChat (production)
+pnpm build:h5         # Build for H5 (production)
+pnpm lint             # Lint with shared ESLint config
+pnpm lint:fix         # Auto-fix linting issues
+pnpm typecheck        # Type check with TypeScript
+```
+
+**Development workflow:**
+1. Start the dev server: `pnpm dev`
+2. Open WeChat Developer Tools
+3. Import project from `apps/taro-app/dist/`
+4. Changes auto-rebuild and hot-reload
+
+**Alternative - H5 development:**
+```bash
+pnpm dev:h5
+```
+Access at http://localhost:10086
+
 ### Project Structure
 
 ```
 tsinder/
 ├── apps/
-│   └── api/                 # Hono REST API
+│   ├── api/                 # Hono REST API
+│   │   ├── src/
+│   │   │   ├── routes/      # API routes (domain-organized)
+│   │   │   ├── db/          # Database schema & client
+│   │   │   ├── lib/         # Utilities
+│   │   │   └── middlewares/ # Hono middlewares
+│   │   └── .env             # Environment variables
+│   │
+│   └── taro-app/            # Taro.js WeChat Mini Program
 │       ├── src/
-│       │   ├── routes/      # API routes (domain-organized)
-│       │   ├── db/          # Database schema & client
-│       │   ├── lib/         # Utilities
-│       │   └── middlewares/ # Hono middlewares
-│       └── .env             # Environment variables
+│       │   ├── app.ts       # Entry component
+│       │   ├── app.config.ts # Global config
+│       │   └── pages/       # Mini program pages
+│       ├── config/          # Build configuration
+│       ├── project.config.json  # WeChat DevTools config
+│       └── dist/            # Build output (import to WeChat DevTools)
 │
 ├── packages/
 │   ├── api-client/          # TypeScript client generator (@hey-api/openapi-ts)
 │   ├── eslint-config/       # Shared @tsinder/eslint-config
-│   ├── typescript-config/   # Shared TypeScript configs
+│   ├── typescript-config/   # Shared TypeScript configs (base, app, taro)
 │   ├── shared-types/        # Common Zod schemas
 │   └── vitest-config/       # Shared Vitest config
 │

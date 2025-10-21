@@ -1,19 +1,22 @@
-import React, { useEffect } from 'react'
-import { useDidShow, useDidHide } from '@tarojs/taro'
-// 全局样式
-import './app.scss'
+import React, { useEffect } from "react";
+import { useDidShow, useDidHide } from "@tarojs/taro";
+import "./i18n";
+import "./app.scss";
 
 function App(props) {
-  // 可以使用所有的 React Hooks
-  useEffect(() => {})
+  useEffect(() => {
+    // App initialization logic
+  }, []);
 
-  // 对应 onShow
-  useDidShow(() => {})
+  useDidShow(() => {
+    // Handle app show event
+  });
 
-  // 对应 onHide
-  useDidHide(() => {})
+  useDidHide(() => {
+    // Handle app hide event
+  });
 
-  return props.children
+  return props.children;
 }
 
-export default App
+export default App;

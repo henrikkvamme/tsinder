@@ -6,8 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Tsinder** is a Tinder-style dating WeChat mini program for Tsinghua University students. The repository is a Turborepo monorepo containing:
 - Hono-based REST API with OpenAPI documentation (`apps/api`)
+- Taro.js WeChat mini program with React and NutUI (`apps/taro-app`)
 - Shared configuration packages (`packages/*`)
-- React Query API client generation setup (`packages/api-client`)
+- TypeScript API client generation (`packages/api-client`)
 
 ## Tech Stack
 
@@ -21,6 +22,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Documentation**: Scalar API Reference at `/reference`
 - **Utilities**: `stoker` for OpenAPI helpers and middleware
 
+### Frontend (`apps/taro-app`)
+- **Framework**: Taro.js v4.1.7 for cross-platform development
+- **Platform**: WeChat Mini Program (with support for H5, Alipay, etc.)
+- **UI Library**: React 18 with @nutui/nutui-react-taro
+- **Styling**: Sass/SCSS
+- **Build Tool**: Vite with @tarojs/vite-runner
+- **TypeScript**: Full TypeScript support with strict type checking
+- **API Client**: @hey-api/openapi-ts generated client (planned)
+
 ### Monorepo
 - **Build System**: Turborepo v2.5+ with pnpm workspaces
 - **Package Manager**: pnpm v10+
@@ -28,19 +38,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **TypeScript**: v5.8+ with strict mode
 
 ### Shared Packages
-- `@tsinder/eslint-config`: Centralized ESLint configuration
-- `@tsinder/typescript-config`: Base, app, and package TypeScript configs
+- `@tsinder/eslint-config`: Centralized ESLint configuration (used by API and mini-program)
+- `@tsinder/typescript-config`: Base, app, package, and Taro TypeScript configs
 - `@tsinder/vitest-config`: Shared test configuration
 - `@tsinder/shared-types`: Common Zod schemas and types
 - `@tsinder/api-client`: TypeScript client generator using @hey-api/openapi-ts
+- `@tsinder/mini-program`: Taro.js WeChat mini program
 
 ## Commands
 
 ### Root-Level Commands
 ```bash
 # Development
-pnpm dev              # Run all apps in watch mode (uses Turborepo)
+pnpm dev              # Run all apps in watch mode (API + mini-program)
+pnpm dev:weapp        # Run only WeChat mini program dev server
 pnpm build            # Build all packages with caching
+pnpm build:weapp      # Build only WeChat mini program
 pnpm typecheck        # Type check all packages
 pnpm lint             # Lint all packages
 pnpm lint:fix         # Auto-fix linting issues
@@ -52,9 +65,11 @@ pnpm db:migrate       # Run migrations
 pnpm db:push          # Push schema directly to database (dev only)
 
 # Per-package commands
-pnpm --filter @tsinder/api dev          # Run only API in dev mode
-pnpm --filter @tsinder/api test         # Run only API tests
-pnpm --filter @tsinder/api-client codegen  # Generate React Query client
+pnpm --filter @tsinder/api dev              # Run only API in dev mode
+pnpm --filter @tsinder/api test             # Run only API tests
+pnpm --filter @tsinder/mini-program dev     # Run mini-program (WeChat)
+pnpm --filter @tsinder/mini-program dev:h5  # Run mini-program as H5
+pnpm --filter @tsinder/api-client codegen   # Generate TypeScript API client
 ```
 
 ### API Development (`apps/api`)
@@ -76,6 +91,32 @@ pnpm test             # Run tests in watch mode
 pnpm test run         # Run tests once
 ```
 
+### Mini Program Development (`apps/taro-app`)
+```bash
+cd apps/taro-app
+
+# Development
+pnpm dev              # Build for WeChat mini program in watch mode
+pnpm dev:weapp        # Same as dev (WeChat mini program)
+pnpm dev:h5           # Build for H5 browser in watch mode
+pnpm dev:alipay       # Build for Alipay mini program
+
+# Production builds
+pnpm build            # Build for WeChat mini program
+pnpm build:weapp      # Build for WeChat mini program
+pnpm build:h5         # Build for H5 browser
+
+# Code quality
+pnpm lint             # Lint code using shared ESLint config
+pnpm lint:fix         # Auto-fix linting issues
+pnpm typecheck        # Type check with TypeScript
+```
+
+**Development workflow:**
+1. Run `pnpm dev` to start the WeChat DevTools compiler in watch mode
+2. Open WeChat DevTools and import the `dist/` directory as a project
+3. Changes to `src/` files will auto-rebuild and hot-reload in WeChat DevTools
+
 ## Architecture
 
 ### Monorepo Structure
@@ -83,28 +124,45 @@ pnpm test run         # Run tests once
 ```
 tsinder/
 ├── apps/
-│   └── api/                 # Hono REST API
+│   ├── api/                 # Hono REST API
+│   │   ├── src/
+│   │   │   ├── app.ts              # Main app with routes
+│   │   │   ├── index.ts            # Entry point (node server)
+│   │   │   ├── env.ts              # Environment variable validation
+│   │   │   ├── db/
+│   │   │   │   └── schema.ts       # Drizzle schema definitions
+│   │   │   ├── lib/                # Utilities and helpers
+│   │   │   ├── middlewares/        # Hono middlewares
+│   │   │   └── routes/             # Route groups
+│   │   │       └── {domain}/       # Domain-specific routes
+│   │   │           ├── {domain}.index.ts    # Router setup
+│   │   │           ├── {domain}.routes.ts   # Route definitions (OpenAPI)
+│   │   │           ├── {domain}.handlers.ts # Request handlers
+│   │   │           └── {domain}.test.ts     # Route tests
+│   │   ├── drizzle.config.ts       # Drizzle Kit configuration
+│   │   └── .env                    # Environment variables
+│   │
+│   └── taro-app/            # Taro.js WeChat Mini Program
 │       ├── src/
-│       │   ├── app.ts              # Main app with routes
-│       │   ├── index.ts            # Entry point (node server)
-│       │   ├── env.ts              # Environment variable validation
-│       │   ├── db/
-│       │   │   └── schema.ts       # Drizzle schema definitions
-│       │   ├── lib/                # Utilities and helpers
-│       │   ├── middlewares/        # Hono middlewares
-│       │   └── routes/             # Route groups
-│       │       └── {domain}/       # Domain-specific routes
-│       │           ├── {domain}.index.ts    # Router setup
-│       │           ├── {domain}.routes.ts   # Route definitions (OpenAPI)
-│       │           ├── {domain}.handlers.ts # Request handlers
-│       │           └── {domain}.test.ts     # Route tests
-│       ├── drizzle.config.ts       # Drizzle Kit configuration
-│       └── .env                    # Environment variables
+│       │   ├── app.ts              # Entry component
+│       │   ├── app.config.ts       # Global mini program config
+│       │   ├── app.scss            # Global styles
+│       │   └── pages/              # Mini program pages
+│       │       └── index/          # Example page
+│       │           ├── index.tsx   # Page component
+│       │           ├── index.scss  # Page styles
+│       │           └── index.config.ts  # Page config
+│       ├── config/                 # Build configuration
+│       │   ├── index.ts            # Main config
+│       │   ├── dev.ts              # Development config
+│       │   └── prod.ts             # Production config
+│       ├── project.config.json     # WeChat DevTools config
+│       └── dist/                   # Build output (import to WeChat DevTools)
 │
 ├── packages/
 │   ├── api-client/          # TypeScript client generation (@hey-api/openapi-ts)
 │   ├── eslint-config/       # Shared @tsinder/eslint-config
-│   ├── typescript-config/   # Shared TypeScript configs
+│   ├── typescript-config/   # Shared TypeScript configs (base, app, taro)
 │   ├── shared-types/        # Common Zod schemas
 │   └── vitest-config/       # Shared Vitest config
 │
@@ -535,24 +593,97 @@ VS Code settings (`.vscode/settings.json`):
 6. Write tests in `{domain}.test.ts`
 7. Re-generate API client: `pnpm --filter @tsinder/api-client codegen` (automatically fetches latest OpenAPI spec)
 
-## WeChat Mini Program (Future)
+## WeChat Mini Program Setup
 
-When adding the Taro.js WeChat mini program:
+The Taro.js WeChat mini program is located in `apps/taro-app` and uses the monorepo's shared packages.
 
-1. Initialize: `npx @tarojs/cli init apps/mini-program`
-2. Configure shared packages in `apps/mini-program/package.json`:
-   ```json
-   {
-     "devDependencies": {
-       "@tsinder/eslint-config": "workspace:*",
-       "@tsinder/typescript-config": "workspace:*",
-       "@tsinder/api-client": "workspace:*",
-       "@tsinder/shared-types": "workspace:*"
-     }
-   }
+### Configuration
+
+**ESLint**: Uses `@tsinder/eslint-config` with Taro-specific overrides in `eslint.config.mjs`:
+- Disabled `react/react-in-jsx-scope` (React 17+ doesn't require it)
+- Disabled `node/no-process-env` (Taro uses process.env for build-time constants)
+- Custom file naming rules for `.config.ts` files
+
+**TypeScript**: Uses `@tsinder/typescript-config/taro.json` with:
+- `target: ES2017` and `module: CommonJS` (required by Taro)
+- `jsx: react-jsx` for React 18 JSX transform
+- `skipLibCheck: true` to avoid Taro library type conflicts
+
+**Package name**: `@tsinder/mini-program` for consistency with monorepo naming
+
+### Development Workflow
+
+1. **Start dev server**:
+   ```bash
+   pnpm dev:weapp  # or `pnpm --filter @tsinder/mini-program dev`
    ```
-3. Update `turbo.json` to include mini-program build tasks
-4. Use generated API client for all backend communication
+
+2. **Open in WeChat DevTools**:
+   - Open WeChat Developer Tools
+   - Import project from `apps/taro-app/dist/` directory
+   - Changes auto-rebuild and hot-reload
+
+3. **Alternative: H5 development**:
+   ```bash
+   pnpm --filter @tsinder/mini-program dev:h5
+   ```
+   Access at `http://localhost:10086`
+
+### Adding Pages
+
+Create new pages in `src/pages/`:
+
+```bash
+cd apps/taro-app
+taro create page-name  # Creates page structure
+```
+
+Then register in `src/app.config.ts`:
+
+```typescript
+export default defineAppConfig({
+  pages: [
+    'pages/index/index',
+    'pages/page-name/index',  // Add new page
+  ],
+  // ...
+});
+```
+
+### Using NutUI Components
+
+The project includes @nutui/nutui-react-taro for UI components:
+
+```typescript
+import { Button, Cell } from '@nutui/nutui-react-taro';
+
+function MyPage() {
+  return (
+    <div>
+      <Button type="primary">Click me</Button>
+      <Cell title="Cell Title" desc="Description" />
+    </div>
+  );
+}
+```
+
+### API Integration (Planned)
+
+Once the API client is generated:
+
+```typescript
+import { client } from "@tsinder/api-client";
+
+// Example: Fetch data
+const users = await client.getUsers();
+
+// Use with React state
+const [users, setUsers] = useState([]);
+
+useEffect(() => {
+  client.getUsers().then(setUsers);
+}, []);
+```
 
 ## Testing
 
