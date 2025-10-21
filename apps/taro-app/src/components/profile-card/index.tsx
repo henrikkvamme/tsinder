@@ -1,5 +1,5 @@
 import { Image, View } from "@tarojs/components";
-import React from "react";
+import React, { useState } from "react";
 
 import type { User } from "@/types";
 
@@ -12,7 +12,7 @@ interface ProfileCardProps {
 }
 
 export default function ProfileCard({ user, style, onTap }: ProfileCardProps) {
-  const primaryPhoto = user.photos[0] || "";
+  const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
   const age = user.age;
 
   console.log("Rendering ProfileCard for:", user.name);
@@ -22,19 +22,59 @@ export default function ProfileCard({ user, style, onTap }: ProfileCardProps) {
   const colorIndex = Number.parseInt(user.id, 10) % colors.length;
   const bgColor = colors[colorIndex];
 
+  const handleCardTap = (e: any) => {
+    const touch = e.detail || e.touches?.[0];
+    if (!touch) return;
+
+    // Get card width to determine left/right tap
+    const cardWidth = 375; // approximate
+    const tapX = touch.x || touch.pageX;
+
+    // Left third = previous photo, right two-thirds = next photo
+    if (tapX < cardWidth * 0.33) {
+      // Previous photo
+      setCurrentPhotoIndex((prev) =>
+        prev > 0 ? prev - 1 : user.photos.length - 1,
+      );
+    }
+    else {
+      // Next photo
+      setCurrentPhotoIndex((prev) =>
+        prev < user.photos.length - 1 ? prev + 1 : 0,
+      );
+    }
+
+    e.stopPropagation();
+  };
+
+  const currentPhoto = user.photos[currentPhotoIndex] || user.photos[0];
+
   return (
-    <View className="profile-card" style={style} onClick={onTap}>
+    <View className="profile-card" style={style} onTap={handleCardTap}>
       {/* Fallback colored background */}
       <View className="card-image-placeholder" style={{ backgroundColor: bgColor }}>
         <View className="placeholder-initial">{user.name.charAt(0)}</View>
       </View>
       <Image
-        src={primaryPhoto}
+        src={currentPhoto}
         className="card-image"
         mode="aspectFill"
         onError={(e) => console.log("Image load error:", e)}
         onLoad={() => console.log("Image loaded:", user.name)}
       />
+
+      {/* Photo indicators */}
+      {user.photos.length > 1 && (
+        <View className="photo-indicators">
+          {user.photos.map((_, index) => (
+            <View
+              key={index}
+              className={`indicator ${index === currentPhotoIndex ? "active" : ""}`}
+            />
+          ))}
+        </View>
+      )}
+
       <View className="card-gradient" />
       <View className="card-info">
         <View className="card-name-age">

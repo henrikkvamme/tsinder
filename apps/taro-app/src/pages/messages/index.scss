@@ -18,14 +18,129 @@
 }
 
 .messages-content {
-  padding: $spacing-xl;
+  .empty-state {
+    padding: $spacing-3xl $spacing-xl;
+    text-align: center;
+
+    .empty-icon {
+      font-size: 80px;
+      margin-bottom: $spacing-lg;
+    }
+
+    .empty-title {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $text-primary;
+      margin-bottom: $spacing-sm;
+    }
+
+    .empty-desc {
+      font-size: $font-size-base;
+      color: $text-secondary;
+    }
+  }
+}
+
+.matches-list {
+  background: $white;
+}
+
+.match-item {
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 400px;
+  padding: $spacing-md $spacing-lg;
+  border-bottom: 1px solid $gray-100;
+  transition: background-color $transition-fast;
 
-  .placeholder {
+  &:active {
+    background-color: $gray-50;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.avatar-container {
+  position: relative;
+  margin-right: $spacing-md;
+  flex-shrink: 0;
+
+  .avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: $radius-full;
+    object-fit: cover;
+    border: 2px solid $primary-light;
+  }
+
+  .unread-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    background: $pass;
+    color: $white;
+    border-radius: $radius-full;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    padding: 0 6px;
+    box-shadow: $shadow-md;
+  }
+}
+
+.match-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing-sm;
+
+  .name {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .time {
+    font-size: $font-size-xs;
+    color: $text-tertiary;
+    flex-shrink: 0;
+  }
+}
+
+.message-preview {
+  .message-text {
+    font-size: $font-size-sm;
     color: $text-secondary;
-    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &.unread {
+      color: $text-primary;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  .new-match-text {
+    font-size: $font-size-sm;
+    color: $primary;
+    font-weight: $font-weight-medium;
   }
 }

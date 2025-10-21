@@ -57,6 +57,15 @@ export default {
     newMatch: "新配对",
     typeMessage: "输入消息...",
     send: "发送",
+    justNow: "刚刚",
+    hoursAgo: "小时前",
+    daysAgo: "天前",
+  },
+  chat: {
+    matchedOn: "配对于",
+    sayHi: "打个招呼吧！",
+    typeMessage: "输入消息...",
+    send: "发送",
   },
   settings: {
     title: "设置",

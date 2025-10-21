@@ -57,6 +57,15 @@ export default {
     newMatch: "New Match",
     typeMessage: "Type a message...",
     send: "Send",
+    justNow: "Just now",
+    hoursAgo: "h ago",
+    daysAgo: "d ago",
+  },
+  chat: {
+    matchedOn: "Matched on",
+    sayHi: "Say hi and start chatting!",
+    typeMessage: "Type a message...",
+    send: "Send",
   },
   settings: {
     title: "Settings",

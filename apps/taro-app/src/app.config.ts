@@ -3,6 +3,8 @@ export default {
     "pages/discover/index",
     "pages/messages/index",
     "pages/profile/index",
+    "pages/profile-detail/index",
+    "pages/chat/index",
   ],
   window: {
     backgroundTextStyle: "light",
