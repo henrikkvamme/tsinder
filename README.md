@@ -1,113 +1,430 @@
-# Hono Open API Starter
+# Tsinder
 
-A starter template for building fully documented type-safe JSON APIs with Hono and Open API.
+A Tinder-style dating WeChat mini program for Tsinghua University students.
 
-> A new version of drizzle was released since the video showing this starter was made. See [this commit](https://github.com/w3cj/hono-open-api-starter/commit/92525ff84fb2a247c8245cc889b2320d7b3b6e2c) for the changes required to use drizzle v0.35+
+> **Status**: Backend API complete, WeChat mini program coming soon
 
-> A new version of zod was released since the video showing this starter was made. See [this commit](https://github.com/w3cj/hono-open-api-starter/commit/f7f88dfc40cb7bda53f8729983d8308c2d6c780b) for the changes required to use zod v4.
+## Project Overview
 
-> For a cloudflare specific template, see the [cloudflare branch](https://github.com/w3cj/hono-open-api-starter/tree/cloudflare) on this repo
+Tsinder is a dating platform designed specifically for Tsinghua University students, delivered as a WeChat mini program. The project is built as a **Turborepo monorepo** containing:
 
-> For other deployment examples see the [hono-node-deployment-examples](https://github.com/w3cj/hono-node-deployment-examples) repo
+- **Backend API** (`apps/api`) - Fully type-safe REST API with OpenAPI documentation
+- **Shared packages** (`packages/*`) - Reusable configuration and utilities
+- **API Client** (planned) - Auto-generated React Query hooks for the mini program
+- **WeChat Mini Program** (planned) - Taro.js-based frontend
 
-- [Hono Open API Starter](#hono-open-api-starter)
-  - [Included](#included)
-  - [Setup](#setup)
-  - [Code Tour](#code-tour)
-  - [Endpoints](#endpoints)
-  - [References](#references)
+## Tech Stack
 
-## Included
+### Backend
+- **Runtime**: Node.js with Hono v4
+- **Database**: SQLite (Turso/libSQL) with Drizzle ORM
+- **API Documentation**: OpenAPI 3.0 with Scalar UI
+- **Type Safety**: Zod v4 schemas with full TypeScript strict mode
+- **Testing**: Vitest
+- **Logging**: Pino
 
-- Structured logging with [pino](https://getpino.io/) / [hono-pino](https://www.npmjs.com/package/hono-pino)
-- Documented / type-safe routes with [@hono/zod-openapi](https://github.com/honojs/middleware/tree/main/packages/zod-openapi)
-- Interactive API documentation with [scalar](https://scalar.com/#api-docs) / [@scalar/hono-api-reference](https://github.com/scalar/scalar/tree/main/packages/hono-api-reference)
-- Convenience methods / helpers to reduce boilerplate with [stoker](https://www.npmjs.com/package/stoker)
-- Type-safe schemas and environment variables with [zod](https://zod.dev/)
-- Single source of truth database schemas with [drizzle](https://orm.drizzle.team/docs/overview) and [drizzle-zod](https://orm.drizzle.team/docs/zod)
-- Testing with [vitest](https://vitest.dev/)
-- Sensible editor, formatting and linting settings with [@antfu/eslint-config](https://github.com/antfu/eslint-config)
+### Frontend (Planned)
+- **Framework**: Taro.js (multi-platform support)
+- **Platform**: WeChat Mini Program
+- **Data Fetching**: TanStack Query (React Query)
+- **Type Safety**: Auto-generated types from OpenAPI spec
 
-## Setup
+### Monorepo
+- **Build System**: Turborepo with pnpm workspaces
+- **Linting**: @antfu/eslint-config
+- **Formatting**: ESLint with auto-fix
 
-Clone this template without git history
+## Getting Started
 
-```sh
-npx degit w3cj/hono-open-api-starter my-api
-cd my-api
+### Prerequisites
+
+- **Node.js** v18+
+- **pnpm** v10+ (install with `npm install -g pnpm`)
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd tsinder
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pnpm install
+   ```
+
+3. **Set up environment variables**
+   ```bash
+   cd apps/api
+   cp .env.example .env
+   ```
+
+   Edit `apps/api/.env` and configure:
+   ```env
+   NODE_ENV=development
+   PORT=9999
+   LOG_LEVEL=debug
+   DATABASE_URL=file:dev.db
+   ```
+
+4. **Initialize the database**
+   ```bash
+   pnpm db:push
+   ```
+
+5. **Start development server**
+   ```bash
+   # From root directory
+   pnpm dev
+   ```
+
+   The API will be available at:
+   - **API**: http://localhost:9999
+   - **API Docs**: http://localhost:9999/reference
+   - **OpenAPI Spec**: http://localhost:9999/doc
+
+## Development
+
+### Common Commands
+
+```bash
+# Development
+pnpm dev              # Start all apps in watch mode
+pnpm build            # Build all packages
+pnpm typecheck        # Type check all packages
+pnpm lint             # Lint all packages
+pnpm lint:fix         # Auto-fix linting issues
+pnpm test             # Run all tests
+
+# Database
+pnpm db:generate      # Generate Drizzle migrations
+pnpm db:push          # Push schema to database (dev)
+pnpm db:migrate       # Run migrations (production)
+
+# Per-package commands
+pnpm --filter @tsinder/api dev          # Run only API
+pnpm --filter @tsinder/api test         # Test only API
+pnpm --filter @tsinder/api-client codegen  # Generate API client
 ```
 
-Create `.env` file
+### API Development
 
-```sh
-cp .env.example .env
+Navigate to the API directory:
+```bash
+cd apps/api
 ```
 
-Install dependencies
-
-```sh
-pnpm install
+**Available scripts:**
+```bash
+pnpm dev              # Start dev server with hot reload
+pnpm build            # Build for production
+pnpm start            # Run production build
+pnpm test             # Run tests in watch mode
+pnpm test run         # Run tests once
+pnpm db:studio        # Open Drizzle Studio (database GUI)
 ```
 
-Create sqlite db / push schema
+### Project Structure
 
-```sh
-pnpm drizzle-kit push
+```
+tsinder/
+├── apps/
+│   └── api/                 # Hono REST API
+│       ├── src/
+│       │   ├── routes/      # API routes (domain-organized)
+│       │   ├── db/          # Database schema & client
+│       │   ├── lib/         # Utilities
+│       │   └── middlewares/ # Hono middlewares
+│       └── .env             # Environment variables
+│
+├── packages/
+│   ├── api-client/          # React Query client generator (Orval)
+│   ├── eslint-config/       # Shared @tsinder/eslint-config
+│   ├── typescript-config/   # Shared TypeScript configs
+│   ├── shared-types/        # Common Zod schemas
+│   └── vitest-config/       # Shared Vitest config
+│
+├── turbo.json              # Turborepo pipeline
+├── pnpm-workspace.yaml     # pnpm workspace config
+└── CLAUDE.md               # AI assistant context
 ```
 
-Run
+## API Endpoints
 
-```sh
+The API follows OpenAPI 3.0 specification. View interactive documentation at http://localhost:9999/reference
+
+### Current Endpoints
+
+| Method | Path           | Description           |
+|--------|----------------|-----------------------|
+| GET    | /              | Health check          |
+| GET    | /doc           | OpenAPI spec (JSON)   |
+| GET    | /reference     | Scalar API docs (UI)  |
+| GET    | /tasks         | List all tasks        |
+| POST   | /tasks         | Create a task         |
+| GET    | /tasks/{id}    | Get one task          |
+| PATCH  | /tasks/{id}    | Update task           |
+| DELETE | /tasks/{id}    | Delete task           |
+
+> **Note**: The `/tasks` endpoints are example routes. Replace with actual Tsinder features (users, profiles, matches, etc.)
+
+## Adding New Features
+
+### 1. Create Database Schema
+
+Edit `apps/api/src/db/schema.ts`:
+
+```typescript
+export const users = sqliteTable("users", {
+  id: integer({ mode: "number" }).primaryKey({ autoIncrement: true }),
+  name: text().notNull(),
+  // ... other fields
+});
+
+export const selectUsersSchema = toZodV4SchemaTyped(createSelectSchema(users));
+export const insertUsersSchema = toZodV4SchemaTyped(createInsertSchema(users));
+```
+
+### 2. Generate Migration
+
+```bash
+pnpm db:generate
+```
+
+### 3. Create Route Group
+
+Create `apps/api/src/routes/users/`:
+
+```
+users/
+├── users.index.ts      # Router setup
+├── users.routes.ts     # OpenAPI route definitions
+├── users.handlers.ts   # Request handlers
+└── users.test.ts       # Tests
+```
+
+See `apps/api/src/routes/tasks/` for a complete example.
+
+### 4. Register Route
+
+In `apps/api/src/app.ts`:
+
+```typescript
+import users from "@/routes/users/users.index";
+
+const routes = [
+  index,
+  tasks,
+  users, // Add new route
+] as const;
+```
+
+### 5. Test
+
+```bash
+pnpm --filter @tsinder/api test
+```
+
+## Generating API Client
+
+Once you've built your API routes, generate type-safe React Query hooks for the frontend:
+
+### 1. Export OpenAPI Spec
+
+```bash
+cd apps/api
 pnpm dev
+
+# In another terminal
+curl http://localhost:9999/doc > openapi.json
 ```
 
-Lint
+### 2. Generate Client
 
-```sh
-pnpm lint
+```bash
+pnpm --filter @tsinder/api-client codegen
 ```
 
-Test
+This generates React Query hooks in `packages/api-client/src/generated/`
 
-```sh
+### 3. Use in Frontend
+
+```typescript
+import { useGetUsers, useCreateUser } from "@tsinder/api-client";
+
+function UserList() {
+  const { data, isLoading } = useGetUsers();
+  const createUser = useCreateUser();
+  // ...
+}
+```
+
+## Roadmap
+
+### ✅ Phase 1: Backend API (Complete)
+- [x] Turborepo monorepo setup
+- [x] Hono API with OpenAPI documentation
+- [x] Drizzle ORM with SQLite
+- [x] Shared ESLint/TypeScript configs
+- [x] Testing infrastructure
+
+### 🚧 Phase 2: Core Features (In Progress)
+- [ ] User authentication & profiles
+- [ ] Match algorithm
+- [ ] Chat functionality
+- [ ] Photo upload & management
+- [ ] Tsinghua student verification
+
+### 📋 Phase 3: WeChat Mini Program (Planned)
+- [ ] Taro.js setup
+- [ ] UI components (Tinder-style cards)
+- [ ] React Query integration
+- [ ] WeChat authentication
+- [ ] Mini program deployment
+
+### 🎯 Phase 4: Production (Future)
+- [ ] Database migration to Turso (production)
+- [ ] API deployment
+- [ ] WeChat Mini Program publishing
+- [ ] Analytics & monitoring
+
+## Environment Variables
+
+### API (`apps/api/.env`)
+
+```env
+NODE_ENV=development          # Environment (development/production)
+PORT=9999                     # API port
+LOG_LEVEL=debug              # Logging level (debug/info/warn/error)
+DATABASE_URL=file:dev.db     # SQLite database URL
+DATABASE_AUTH_TOKEN=         # Turso auth token (production only)
+```
+
+See `apps/api/.env.example` for the complete list.
+
+## Database
+
+### Development
+
+Uses local SQLite database (`dev.db`).
+
+```bash
+pnpm db:push          # Push schema changes
+pnpm db:studio        # Open Drizzle Studio GUI
+```
+
+### Production
+
+Planned: Turso (distributed SQLite) for production deployment.
+
+## Testing
+
+### Run All Tests
+```bash
 pnpm test
 ```
 
-## Code Tour
+### Run API Tests Only
+```bash
+pnpm --filter @tsinder/api test
+```
 
-Base hono app exported from [app.ts](./src/app.ts). Local development uses [@hono/node-server](https://hono.dev/docs/getting-started/nodejs) defined in [index.ts](./src/index.ts) - update this file or create a new entry point to use your preferred runtime.
+### Run Tests Once (CI)
+```bash
+pnpm test run
+```
 
-Typesafe env defined in [env.ts](./src/env.ts) - add any other required environment variables here. The application will not start if any required environment variables are missing
+### Coverage
+```bash
+pnpm --filter @tsinder/api test -- --coverage
+```
 
-See [src/routes/tasks](./src/routes/tasks/) for an example Open API group. Copy this folder / use as an example for your route groups.
+## Code Quality
 
-- Router created in [tasks.index.ts](./src/routes/tasks/tasks.index.ts)
-- Route definitions defined in [tasks.routes.ts](./src/routes/tasks/tasks.routes.ts)
-- Hono request handlers defined in [tasks.handlers.ts](./src/routes/tasks/tasks.handlers.ts)
-- Group unit tests defined in [tasks.test.ts](./src/routes/tasks/tasks.test.ts)
+### Before Committing
 
-All app routes are grouped together and exported into single type as `AppType` in [app.ts](./src/app.ts) for use in [RPC / hono/client](https://hono.dev/docs/guides/rpc).
+```bash
+pnpm lint:fix         # Fix auto-fixable issues
+pnpm typecheck        # Check types
+pnpm build            # Ensure it builds
+pnpm test run         # Run tests
+```
 
-## Endpoints
+All commands must pass with zero errors.
 
-| Path               | Description              |
-| ------------------ | ------------------------ |
-| GET /doc           | Open API Specification   |
-| GET /reference     | Scalar API Documentation |
-| GET /tasks         | List all tasks           |
-| POST /tasks        | Create a task            |
-| GET /tasks/{id}    | Get one task by id       |
-| PATCH /tasks/{id}  | Patch one task by id     |
-| DELETE /tasks/{id} | Delete one task by id    |
+### Code Style
 
-## References
+- **Indentation**: 2 spaces
+- **Quotes**: Double quotes
+- **Semicolons**: Required
+- **Import sorting**: Alphabetical (auto-sorted)
+- **File naming**: kebab-case
+- **No `console.log`**: Use pino logger
 
-- [What is Open API?](https://swagger.io/docs/specification/v3_0/about/)
-- [Hono](https://hono.dev/)
-  - [Zod OpenAPI Example](https://hono.dev/examples/zod-openapi)
-  - [Testing](https://hono.dev/docs/guides/testing)
-  - [Testing Helper](https://hono.dev/docs/helpers/testing)
-- [@hono/zod-openapi](https://github.com/honojs/middleware/tree/main/packages/zod-openapi)
-- [Scalar Documentation](https://github.com/scalar/scalar/tree/main/?tab=readme-ov-file#documentation)
-  - [Themes / Layout](https://github.com/scalar/scalar/blob/main/documentation/themes.md)
-  - [Configuration](https://github.com/scalar/scalar/blob/main/documentation/configuration.md)
+See `CLAUDE.md` for detailed formatting and linting rules.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Make your changes
+4. Run quality checks (`pnpm lint:fix && pnpm typecheck && pnpm build`)
+5. Commit your changes (`git commit -m 'Add amazing feature'`)
+6. Push to the branch (`git push origin feature/amazing-feature`)
+7. Open a Pull Request
+
+## Documentation
+
+- **CLAUDE.md** - Complete development guide for AI assistants
+- **MIGRATION_SUMMARY.md** - Turborepo migration details
+- **API Docs** - http://localhost:9999/reference (when running)
+
+## Troubleshooting
+
+### "Cannot find module '@/...'"
+
+Path aliases (`@/*`) only work in `apps/api`. Ensure you're importing from the correct location.
+
+### "Direct process.env access forbidden"
+
+Use the validated `env` object from `@/env` instead of `process.env`:
+
+```typescript
+import env from "@/env";
+const port = env.PORT; // ✅ Type-safe
+```
+
+### Database not found
+
+Initialize the database:
+```bash
+pnpm db:push
+```
+
+### Build errors after pulling changes
+
+Reinstall dependencies:
+```bash
+pnpm install
+```
+
+Clear Turborepo cache:
+```bash
+rm -rf .turbo
+pnpm build --force
+```
+
+## License
+
+MIT
+
+## Support
+
+For issues and questions:
+- Create an issue in the repository
+- Check `CLAUDE.md` for detailed development guidance
+
+---
+
+**Built with ❤️ for Tsinghua students**
