@@ -3,6 +3,7 @@ import createApp from "@/lib/create-app";
 import auth from "@/routes/auth/auth.index";
 import discovery from "@/routes/discovery/discovery.index";
 import index from "@/routes/index.route";
+import matches from "@/routes/matches/matches.index";
 import profiles from "@/routes/profiles/profiles.index";
 
 const app = createApp();
@@ -14,6 +15,7 @@ const routes = [
   auth,
   profiles,
   discovery,
+  matches,
 ] as const;
 
 routes.forEach((route) => {
