@@ -1,9 +1,7 @@
 import { createRoute, z } from "@hono/zod-openapi";
 import * as HttpStatusCodes from "stoker/http-status-codes";
-import { jsonContent, jsonContentRequired } from "stoker/openapi/helpers";
+import { jsonContent } from "stoker/openapi/helpers";
 import { createErrorSchema } from "stoker/openapi/schemas";
-
-import { selectUsersSchema } from "@/db/schema";
 
 // Request/Response schemas
 const loginRequestSchema = z.object({
@@ -147,7 +145,7 @@ export const logout = createRoute({
         "application/json": {
           schema: logoutRequestSchema,
           examples: {
-            "logout": {
+            logout: {
               summary: "Logout User",
               description: "Provide the JWT token from login to invalidate the session",
               value: {
