@@ -19,8 +19,6 @@ export default function Discover() {
   const [matchedUser, setMatchedUser] = useState<typeof mockProfiles[0] | null>(null);
 
   const handleSwipe = (action: "like" | "pass" | "superlike") => {
-    console.log(`Swiped ${action} on ${profiles[currentIndex]?.name}`);
-
     // 20% chance to show match animation when liking
     if (action === "like" && Math.random() < 0.2) {
       setMatchedUser(profiles[currentIndex]);
@@ -51,12 +49,6 @@ export default function Discover() {
   const currentProfile = profiles[currentIndex];
   const nextProfile = profiles[currentIndex + 1];
   const hasMore = currentIndex < profiles.length;
-
-  // Debug logging
-  console.log("Profiles length:", profiles.length);
-  console.log("Current index:", currentIndex);
-  console.log("Current profile:", currentProfile?.name);
-  console.log("Has more:", hasMore);
 
   return (
     <View className="discover-page">

@@ -23,24 +23,52 @@
   align-items: center;
   justify-content: center;
   background: $white;
-  box-shadow: $shadow-xl;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   cursor: pointer;
-  transition: transform $transition-fast, box-shadow $transition-fast;
+  transition: all $transition-base;
   user-select: none;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: $radius-full;
+    padding: 2px;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.5));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity $transition-base;
+  }
 
   &:active {
-    transform: scale(0.9);
-    box-shadow: $shadow-lg;
+    transform: scale(0.88);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+
+    &::before {
+      opacity: 1;
+    }
   }
 
   .icon {
     font-size: 32px;
     font-weight: bold;
+    transition: transform $transition-fast;
+  }
+
+  &:active .icon {
+    transform: scale(0.9);
   }
 
   &.pass-btn {
     .icon {
       color: $pass;
+    }
+
+    &:active {
+      box-shadow: 0 4px 20px rgba($pass, 0.3);
     }
   }
 
@@ -52,11 +80,19 @@
       color: $super-like;
       font-size: 28px;
     }
+
+    &:active {
+      box-shadow: 0 4px 20px rgba($super-like, 0.3);
+    }
   }
 
   &.like-btn {
     .icon {
       color: $like;
+    }
+
+    &:active {
+      box-shadow: 0 4px 20px rgba($like, 0.3);
     }
   }
 }

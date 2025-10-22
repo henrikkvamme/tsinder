@@ -15,8 +15,6 @@ export default function ProfileCard({ user, style, onTap }: ProfileCardProps) {
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
   const age = user.age;
 
-  console.log("Rendering ProfileCard for:", user.name);
-
   // Generate a color based on user ID for fallback
   const colors = ["#7B4AA3", "#53237D", "#9B59B6", "#8E44AD", "#6C3483"];
   const colorIndex = Number.parseInt(user.id, 10) % colors.length;
@@ -59,8 +57,6 @@ export default function ProfileCard({ user, style, onTap }: ProfileCardProps) {
         src={currentPhoto}
         className="card-image"
         mode="aspectFill"
-        onError={(e) => console.log("Image load error:", e)}
-        onLoad={() => console.log("Image loaded:", user.name)}
       />
 
       {/* Photo indicators */}

@@ -42,7 +42,9 @@ export default function Chat() {
       id: Date.now().toString(),
       content: inputValue,
       senderId: "currentUser",
+      receiverId: match.user.id,
       sentAt: new Date(),
+      read: false,
     };
 
     setMessages([...messages, newMessage]);
