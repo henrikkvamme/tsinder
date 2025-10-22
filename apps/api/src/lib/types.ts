@@ -2,9 +2,15 @@ import type { OpenAPIHono, RouteConfig, RouteHandler } from "@hono/zod-openapi";
 import type { Schema } from "hono";
 import type { PinoLogger } from "hono-pino";
 
+import type { users } from "@/db/schema";
+
+export type AuthUser = typeof users.$inferSelect;
+
 export interface AppBindings {
   Variables: {
     logger: PinoLogger;
+    user?: AuthUser;
+    sessionId?: string;
   };
 };
 

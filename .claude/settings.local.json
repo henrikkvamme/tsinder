@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "mcp__grep__searchGitHub",
-      "WebSearch"
+      "WebSearch",
+      "WebFetch(domain:www.better-auth.com)"
     ],
     "deny": [],
     "ask": []
