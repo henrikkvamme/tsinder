@@ -11,23 +11,26 @@
 }
 
 .discover-header {
-  padding: $spacing-xs $spacing-md;
-  padding-top: calc($spacing-xs + env(safe-area-inset-top));
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.5) 70%, transparent 100%);
+  padding: $spacing-md $spacing-md;
+  padding-top: calc($spacing-xl + env(safe-area-inset-top));
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.6) 70%, transparent 100%);
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   z-index: 100;
+  backdrop-filter: blur(8px);
 
   .app-logo {
-    font-size: $font-size-xl;
+    font-size: 26px;
     font-weight: $font-weight-bold;
     background: $primary-gradient;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     text-align: center;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba($primary, 0.1);
   }
 }
 
@@ -40,7 +43,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 60px;
+  padding-top: 80px;
   padding-bottom: 100px;
 }
 
@@ -68,7 +71,7 @@
 
 .empty-state {
   text-align: center;
-  padding: $spacing-3xl $spacing-2xl;
+  padding: $spacing-3xl $spacing-lg;
   display: flex;
   flex-direction: column;
   align-items: center;

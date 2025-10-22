@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: fadeIn 0.3s ease;
+  animation: fadeIn 0.4s ease;
 }
 
 @keyframes fadeIn {
@@ -29,7 +29,17 @@
   right: 0;
   bottom: 0;
   background: linear-gradient(135deg, $primary-dark 0%, $primary 50%, $primary-light 100%);
-  opacity: 0.95;
+  opacity: 0.97;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    opacity: 0.97;
+  }
+  50% {
+    opacity: 0.95;
+  }
 }
 
 .match-content {
@@ -51,32 +61,58 @@
 }
 
 .match-title {
-  font-size: 48px;
+  font-size: 56px;
   font-weight: $font-weight-bold;
   color: $white;
-  margin-bottom: $spacing-sm;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  margin-bottom: $spacing-md;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+  animation: title-glow 2s ease-in-out infinite;
+}
+
+@keyframes title-glow {
+  0%, 100% {
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    text-shadow: 0 4px 20px rgba(255, 255, 255, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
 }
 
 .match-subtitle {
-  font-size: $font-size-lg;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: $font-size-xl;
+  color: rgba(255, 255, 255, 0.95);
   margin-bottom: $spacing-2xl;
+  font-weight: $font-weight-medium;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .match-avatars {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: $spacing-lg;
+  margin-bottom: $spacing-xl;
+  position: relative;
 
   .match-avatar {
-    width: 150px;
-    height: 150px;
+    width: 160px;
+    height: 160px;
     border-radius: $radius-full;
-    border: 5px solid $white;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    border: 6px solid $white;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
     object-fit: cover;
+    animation: avatar-pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes avatar-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 0 8px rgba(255, 255, 255, 0.2);
   }
 }
 
@@ -91,26 +127,44 @@
   display: flex;
   flex-direction: column;
   gap: $spacing-md;
-  padding: 0 $spacing-lg;
+  padding: 0 $spacing-xl;
+  max-width: 320px;
+  margin: 0 auto;
 
   .send-message-btn {
     background: $white;
     color: $primary;
     border: none;
-    height: 50px;
+    height: 54px;
     border-radius: $radius-full;
     font-weight: $font-weight-bold;
     font-size: $font-size-lg;
-    box-shadow: $shadow-xl;
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
+    transition: all $transition-base;
+
+    &:active {
+      transform: scale(0.96);
+      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.4);
+    }
   }
 
   .keep-swiping-btn {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.25);
     color: $white;
     border: 2px solid $white;
-    height: 50px;
+    height: 54px;
     border-radius: $radius-full;
-    font-weight: $font-weight-semibold;
+    font-weight: $font-weight-bold;
     font-size: $font-size-base;
+    backdrop-filter: blur(10px);
+    transition: all $transition-base;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+
+    &:active {
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.35);
+      border-color: $white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
   }
 }

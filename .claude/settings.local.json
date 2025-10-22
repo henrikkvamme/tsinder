@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "mcp__grep__searchGitHub"
+      "mcp__grep__searchGitHub",
+      "WebSearch"
     ],
     "deny": [],
     "ask": []

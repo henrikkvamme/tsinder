@@ -96,26 +96,37 @@ export default function Chat() {
           </View>
         ) : (
           <View className="messages-list">
-            {messages.map((message, index) => (
-              <View
-                key={message.id}
-                id={`msg-${index}`}
-                className={`message-wrapper ${message.senderId === "currentUser" ? "sent" : "received"}`}
-              >
-                {message.senderId !== "currentUser" && (
-                  <Image
-                    src={match.user.photos[0]}
-                    className="message-avatar"
-                    mode="aspectFill"
-                  />
-                )}
-                <View
-                  className={`message-bubble ${message.senderId === "currentUser" ? "sent" : "received"}`}
-                >
-                  <View className="message-text">{message.content}</View>
+            {messages.map((message, index) => {
+              const showTimestamp = index === 0 ||
+                (messages[index - 1] &&
+                 new Date(message.sentAt).getTime() - new Date(messages[index - 1].sentAt).getTime() > 300000); // 5 minutes
+
+              return (
+                <View key={message.id} id={`msg-${index}`}>
+                  {showTimestamp && (
+                    <View className="timestamp-divider">
+                      {new Date(message.sentAt).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}
+                    </View>
+                  )}
+                  <View
+                    className={`message-wrapper ${message.senderId === "currentUser" ? "sent" : "received"}`}
+                  >
+                    {message.senderId !== "currentUser" && (
+                      <Image
+                        src={match.user.photos[0]}
+                        className="message-avatar"
+                        mode="aspectFill"
+                      />
+                    )}
+                    <View
+                      className={`message-bubble ${message.senderId === "currentUser" ? "sent" : "received"}`}
+                    >
+                      <View className="message-text">{message.content}</View>
+                    </View>
+                  </View>
                 </View>
-              </View>
-            ))}
+              );
+            })}
           </View>
         )}
       </ScrollView>

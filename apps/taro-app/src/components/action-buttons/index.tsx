@@ -1,5 +1,9 @@
-import { View } from "@tarojs/components";
+import { Image, View } from "@tarojs/components";
 import React from "react";
+
+import HeartIcon from "@/assets/icons/heart.svg";
+import StarIcon from "@/assets/icons/star.svg";
+import XIcon from "@/assets/icons/x.svg";
 
 import "./index.scss";
 
@@ -17,15 +21,15 @@ export default function ActionButtons({
   return (
     <View className="action-buttons">
       <View className="action-btn pass-btn" onClick={onPass}>
-        <View className="icon">✕</View>
+        <Image src={XIcon} className="icon-image" mode="aspectFit" />
       </View>
 
       <View className="action-btn super-like-btn" onClick={onSuperLike}>
-        <View className="icon">★</View>
+        <Image src={StarIcon} className="icon-image" mode="aspectFit" />
       </View>
 
       <View className="action-btn like-btn" onClick={onLike}>
-        <View className="icon">♥</View>
+        <Image src={HeartIcon} className="icon-image" mode="aspectFit" />
       </View>
     </View>
   );
