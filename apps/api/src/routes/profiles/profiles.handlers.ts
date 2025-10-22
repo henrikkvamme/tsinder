@@ -37,18 +37,31 @@ export const updateMe: AppRouteHandler<UpdateMeRoute> = async (c) => {
   const updates = c.req.valid("json");
 
   // Build update object with only provided fields - using any to bypass type checking
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const updateData: any = {
     updatedAt: new Date(),
   };
 
-  if (updates?.name !== undefined) updateData.name = updates.name;
-  if (updates?.bio !== undefined) updateData.bio = updates.bio;
-  if (updates?.interests !== undefined) updateData.interests = updates.interests;
-  if (updates?.showMe !== undefined) updateData.showMe = updates.showMe;
-  if (updates?.department !== undefined) updateData.department = updates.department;
-  if (updates?.year !== undefined) updateData.year = updates.year;
-  if (updates?.degreeLevel !== undefined) updateData.degreeLevel = updates.degreeLevel;
+  if (updates?.name !== undefined) {
+    updateData.name = updates.name;
+  }
+  if (updates?.bio !== undefined) {
+    updateData.bio = updates.bio;
+  }
+  if (updates?.interests !== undefined) {
+    updateData.interests = updates.interests;
+  }
+  if (updates?.showMe !== undefined) {
+    updateData.showMe = updates.showMe;
+  }
+  if (updates?.department !== undefined) {
+    updateData.department = updates.department;
+  }
+  if (updates?.year !== undefined) {
+    updateData.year = updates.year;
+  }
+  if (updates?.degreeLevel !== undefined) {
+    updateData.degreeLevel = updates.degreeLevel;
+  }
 
   // Update user in database
   await db
