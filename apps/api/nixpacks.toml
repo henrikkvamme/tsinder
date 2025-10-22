@@ -1,0 +1,35 @@
+# Nixpacks configuration for @tsinder/api
+# Deployment configuration for the Hono REST API
+
+[phases.setup]
+nixPkgs = ["nodejs_22", "pnpm"]
+
+[phases.install]
+# Install dependencies from monorepo root
+cmds = [
+  "cd /app",
+  "pnpm install --frozen-lockfile --filter @tsinder/api..."
+]
+
+[phases.build]
+# Build the API and its workspace dependencies
+cmds = [
+  "cd /app",
+  "pnpm --filter @tsinder/api build"
+]
+
+[start]
+cmd = "cd apps/api && pnpm start"
+
+[variables]
+# Default environment variables (override in deployment platform)
+NODE_ENV = "production"
+PORT = "9999"
+LOG_LEVEL = "info"
+
+# Required environment variables (must be set in deployment platform):
+# - DATABASE_URL: Turso/libSQL database connection URL
+# - DATABASE_AUTH_TOKEN: Turso authentication token (required in production)
+# - WECHAT_APPID: WeChat mini program App ID
+# - WECHAT_SECRET: WeChat mini program App Secret
+# - JWT_SECRET: Secret key for JWT token signing (min 32 chars)
