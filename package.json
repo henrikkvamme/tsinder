@@ -19,7 +19,7 @@
     "clean": "rm -rf node_modules apps/*/node_modules packages/*/node_modules"
   },
   "devDependencies": {
-    "turbo": "^2.3.3"
+    "turbo": "^2.9.14"
   },
   "packageManager": "pnpm@10.18.3"
 }
